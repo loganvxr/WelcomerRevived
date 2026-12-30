@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 public class Messages {
     public static LiteralCommandNode<CommandSourceStack> createCommand() {
         return Commands.literal("messages")
-            .requires(source -> source.getSender().isOp())
+            .requires(Commands.hasPermission("welcomerrevived.messages"))
 
             .then(Commands.literal("update")
                 .then(buildUpdateBranch("leave", "leave", msg -> ConfigManager.leaveMessage = msg))

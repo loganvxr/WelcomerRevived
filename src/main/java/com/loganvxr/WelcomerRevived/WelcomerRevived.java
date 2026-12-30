@@ -29,11 +29,11 @@ public final class WelcomerRevived extends JavaPlugin implements Listener {
 
         // Register commands
         this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
-            event.registrar().register(Messages.createCommand());
+            event.registrar().register(Messages.createCommand(), "View or update the current welcomer messages config");
         });
 
         this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
-            event.registrar().register(TotalJoins.createCommand());
+            event.registrar().register(TotalJoins.createCommand(), "View or modify the amount of unique player joins");
         });
     }
 

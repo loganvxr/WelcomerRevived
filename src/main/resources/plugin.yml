@@ -9,10 +9,13 @@ api-version: '26.4.1'
 softDepend:
   - PlaceholderAPI
 
-commands:
-  totaljoins:
-    description: Check how many new players have joined the server.
-    usage: /totaljoins
-  messages:
-    description: "Read and update the current join/leave messages on the server"
-    usage: /messages <update> <leave|firstJoin|join> <newMessage>
+permissions:
+  welcomerrevived.totaljoins:
+    description: Grants access to the /totaljoins command.
+    default: true
+  welcomerrevived.totaljoins.modify:
+    description: Grants access to the /totaljoins sub-commands which can modify the total-joins value.
+    default: op
+  welcomerrevived.messages:
+    description: Grants access to the /messages command. Allows for configuration changes.
+    default: op
