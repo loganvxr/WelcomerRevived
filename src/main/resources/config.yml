@@ -1,0 +1,21 @@
+# The total amount of unique players that have joined the server
+# This value is automatically updated by the plugin as new players join
+total-joins: 0
+
+# Placeholder List #
+# %player% - Player's username
+#
+# Additional placeholders are available when 
+# PlaceholderAPI and its expansions are installed
+# PlaceholderAPI is completely optional, but is strongly recommended
+#
+# All messages support MiniMessage Tags (https://docs.papermc.io/adventure/minimessage/format)
+
+# The welcome message a player sees when they first join the server
+first-welcome-message: Welcome, <gold>%player%</gold>.
+
+# The welcome message a player sees when they rejoin the server
+welcome-back-message: Welcome back, <gold>%player%</gold>.
+
+# The goodbye message other players see when a player leaves the server
+goodbye-message: Goodbye, <gold>%player%</gold>.

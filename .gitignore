@@ -1,0 +1,29 @@
+# Gradle build and cache folders
+.gradle/
+build/
+
+# Ignore everything in gradle/ except the wrapper files
+gradle/*
+!gradle/wrapper/
+
+# Paper-related testing folders
+run/
+
+# Java compiled files and archives
+bin/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# Keep the Gradle wrapper JAR
+!gradle/wrapper/gradle-wrapper.jar
+
+# VS Code settings
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db

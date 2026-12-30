@@ -1,0 +1,18 @@
+name: WelcomerRevived
+version: 1.0.0
+main: com.loganvxr.WelcomerRevived.WelcomerRevived
+description: A modular, feature-rich player welcomer.
+author: loganvxr
+website: https://github.com/loganvxr/WelcomerRevived
+api-version: '26.4.1'
+
+softDepend:
+  - PlaceholderAPI
+
+commands:
+  totaljoins:
+    description: Check how many new players have joined the server.
+    usage: /totaljoins
+  messages:
+    description: "Read and update the current join/leave messages on the server"
+    usage: /messages <update> <leave|firstJoin|join> <newMessage>
