@@ -1,0 +1,65 @@
+name: Nightly Release
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set executable permissions
+        run: chmod +x gradlew
+
+      - name: Build plugin
+        run: ./gradlew clean build --no-daemon
+
+      - name: Generate release metadata
+        id: metadata
+        run: |
+          echo "date=$(date -u +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish nightly release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nightly-${{ steps.metadata.outputs.date }}
+          name: Nightly - ${{ steps.metadata.outputs.date }}
+          prerelease: true
+          make_latest: false
+          target_commitish: ${{ github.sha }}
+          fail_on_unmatched_files: true
+          files: |
+            build/libs/*.jar
+          body: |
+            ## WelcomerRevived Nightly Build
+
+            Automatically generated development build.
+
+            **Commit:** `${{ steps.metadata.outputs.sha }}`
+
+            This build may contain experimental features,
+            incomplete functionality, or bugs.
+
+            Use a stable release on production servers.
